@@ -28,6 +28,7 @@
 <div class="team"><b>TIME 2</b><p>KS · Italo · Paulista · Enzo Goes · Samuel</p></div>
 <div class="team"><b>TIME 3</b><p>André · Neves · Luiz Fernando · Nando · Brandão</p></div>
 <div class="team"><b>TIME 4</b><p>Russo · Guaxi · Leandro · MTS · Da Vovó · Pablo</p></div>
+<div class="team"><b>NOVOS JOGADORES</b><p>Andrin · Matheus · Thales · Amaral · CL · Brasileiro · Miguel · Bruno · LZ · Andre Lucas</p></div>
 </div>
 <button class="btn primary" id="finish" disabled style="margin-top:16px">CONCLUÍDO • GERAR SELEÇÃO</button>
 </section>
@@ -43,7 +44,7 @@
 </main>
 <script>
 (()=>{
-const groups=[['Brito','Valpassos','Rian','PH','Picada','CN'],['KS','Italo','Paulista','Enzo Goes','Samuel'],['André','Neves','Luiz Fernando','Nando','Brandão'],['Russo','Guaxi','Leandro','MTS','Da Vovó','Pablo']];
+const groups=[['Brito','Valpassos','Rian','PH','Picada','CN'],['KS','Italo','Paulista','Enzo Goes','Samuel'],['André','Neves','Luiz Fernando','Nando','Brandão'],['Russo','Guaxi','Leandro','MTS','Da Vovó','Pablo'],['Andrin','Matheus','Thales','Amaral','CL','Brasileiro','Miguel','Bruno','LZ','Andre Lucas']];
 const players=groups.flat(),sels=[...document.querySelectorAll('select[data-pos]')],finish=document.getElementById('finish'),hint=document.getElementById('hint');
 sels.forEach(s=>players.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;s.appendChild(o)}));
 function update(){const vals=sels.map(s=>s.value).filter(Boolean),dup=vals.length!==new Set(vals).size;sels.forEach(s=>[...s.options].forEach(o=>{if(o.value)o.disabled=sels.some(x=>x!==s&&x.value===o.value)}));document.getElementById('counter').textContent=vals.length+' / 7';document.getElementById('bar').style.width=(vals.length/7*100)+'%';finish.disabled=vals.length!==7||dup;hint.textContent=dup?'Não repita jogadores.':vals.length===7?'Escalação completa. Pode gerar!':'Faltam '+(7-vals.length)+' jogador(es) para completar.'}
